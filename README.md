@@ -226,19 +226,5 @@ sudo docker exec monitor cat /app/data/monitor.log
 
 Esto demuestra que los datos almacenados en el volumen monitor-data son independientes del ciclo de vida del contenedor y permanecen aunque el contenedor monitor sea eliminado.
 
-Arquitectura final
-                         monitor-net
-                              │
-              ┌───────────────┼───────────────┐
-              │               │               │
-         ┌────▼────┐    ┌─────▼─────┐   ┌────▼──────┐
-         │   web   │◄───│  monitor  │   │monitor-api│
-         │  Nginx  │    │ monitor.py│   │ server.py │
-         └─────────┘    └─────┬─────┘   └─────┬──────┘
-                              │               │
-                              └───────┬───────┘
-                                      │
-                               ┌──────▼──────┐
-                               │ monitor-data│
-                               │   volumen   │
-                               └─────────────┘
+
+                              
